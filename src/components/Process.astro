@@ -1,0 +1,222 @@
+<section class="process" id="process">
+  <div class="container">
+
+    <div class="process-heading">
+      <p class="process-label">YOUR EXPERIENCE</p>
+      <h2>How it <em>works</em></h2>
+      <p class="process-description">
+        A simple path to feeling better
+      </p>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="process-step">
+        <div class="process-icon">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="7" y="10" width="34" height="31" rx="4"/>
+            <path d="M7 19H41M16 5V15M32 5V15"/>
+            <path d="M16 27H20M28 27H32M16 34H20"/>
+          </svg>
+        </div>
+
+        <span class="step-number">01</span>
+        <h3>Book a session</h3>
+        <p>
+          Choose your treatment and a time
+          that works for you
+        </p>
+      </article>
+
+      <article class="process-step">
+        <div class="process-icon">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 36C10 25 16 13 24 5C32 13 38 25 24 36Z"/>
+            <path d="M24 36C8 39 3 26 5 17C15 18 21 25 24 36Z"/>
+            <path d="M24 36C40 39 45 26 43 17C33 18 27 25 24 36Z"/>
+            <path d="M10 42H38"/>
+          </svg>
+        </div>
+
+        <span class="step-number">02</span>
+        <h3>Enjoy your treatment</h3>
+        <p>
+          Relax and let us<br />
+          take care of your body
+        </p>
+      </article>
+
+      <article class="process-step">
+        <div class="process-icon">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 4C26 17 31 22 44 24C31 26 26 31 24 44C22 31 17 26 4 24C17 22 22 17 24 4Z"/>
+          </svg>
+        </div>
+
+        <span class="step-number">03</span>
+        <h3>Reconnect</h3>
+        <p>
+          Take a moment to enjoy<br />
+          a renewed sense of balance
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .process {
+    padding: 65px 0 75px;
+    background: #F2EFE6;
+    color: #343F32;
+  }
+
+  .process-heading {
+    text-align: center;
+  }
+
+  .process-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: #656950;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  h2 em {
+    font-weight: 400;
+  }
+
+  .process-description {
+    margin-top: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #656950;
+    text-wrap: balance;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+  }
+
+  .process-step {
+    position: relative;
+    text-align: center;
+  }
+
+  .process-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 18px;
+  }
+
+  .process-icon::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #A4AA91;
+    border-radius: 58% 42% 55% 45%;
+    transform: rotate(-25deg);
+    transition: transform 0.5s ease;
+  }
+
+  .process-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke: #656950;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .step-number {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #656950;
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .process-step p {
+    max-width: 270px;
+    margin: 12px auto 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #656950;
+    text-wrap: balance;
+  }
+
+  .process-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: calc(100% + 22.5px);
+    transform: translateX(-50%);
+    width: 90px;
+    height: 1px;
+    background: #A4AA91;
+  }
+
+  @media (hover: hover) {
+    .process-step:hover .process-icon::before {
+      transform: rotate(15deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .process {
+      padding: 40px 0 45px;
+    }
+
+    .process-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .process-icon {
+      width: 85px;
+      height: 85px;
+      margin-bottom: 12px;
+    }
+
+    .process-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .process-step:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-icon::before {
+      transition: none;
+    }
+  }
+</style>

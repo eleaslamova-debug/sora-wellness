@@ -1,0 +1,232 @@
+<footer class="project-footer">
+  <div class="container">
+
+    <div class="footer-content">
+
+      <p class="footer-label">
+        SORA WELLNESS — WEBSITE PROJECT
+      </p>
+
+      <h2>Thank you for <em>viewing</em></h2>
+
+      <p class="footer-description">
+        This is a demonstration version of the website.<br />
+        The full version has been delivered to the client.
+      </p>
+
+      <div class="project-details">
+
+        <div class="project-detail">
+          <span class="detail-label">DEVELOPMENT TIME</span>
+          <strong>3 weeks</strong>
+          <p>
+            From initial design approval<br />
+            to final website delivery
+          </p>
+        </div>
+
+        <div class="project-detail">
+          <span class="detail-label">PROJECT COST</span>
+          <strong>$500</strong>
+          <p>USD</p>
+        </div>
+
+      </div>
+
+      <div class="footer-contact">
+        <h3>Have a project in mind?</h3>
+
+        <a
+          href="https://wa.me/77053437786?text=Hi%20Elena!%20I'd%20like%20to%20discuss%20a%20website%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-button"
+        >
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 20.5 11.5Z"/>
+            <path d="M8 8c0 4 4 8 8 8l1-2-3-1.5-1 1c-1.5-.5-3-2-3.5-3.5l1-1L9 6.5Z"/>
+          </svg>
+
+          Discuss your project
+
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="footer-credit">
+        Designed &amp; developed by Elena Aslamova © 2026
+      </p>
+
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .project-footer {
+    padding: 55px 0 40px;
+    background: #454936;
+    color: #F2EFE6;
+    border-top: 1px solid rgba(242, 239, 230, 0.15);
+    text-align: center;
+  }
+
+  .footer-content {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .footer-label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: #D5D8C7;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h2 em {
+    font-weight: 400;
+  }
+
+  .footer-description {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #E0E2D5;
+    text-wrap: balance;
+  }
+
+  .project-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 30px 0;
+    padding: 25px 0;
+    border-top: 1px solid #858A72;
+    border-bottom: 1px solid #858A72;
+  }
+
+  .project-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+  }
+
+  .project-detail + .project-detail {
+    border-left: 1px solid #858A72;
+  }
+
+  .detail-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #D5D8C7;
+  }
+
+  .project-detail strong {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .project-detail p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #D5D8C7;
+  }
+
+  .footer-contact h3 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 18px;
+  }
+
+  .footer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 16px 26px;
+    background: #F2EFE6;
+    color: #454936;
+    border-radius: 100px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+  }
+
+  .footer-button:hover {
+    background: #D5D8C7;
+  }
+
+  .footer-button:focus-visible {
+    outline: 2px solid #F2EFE6;
+    outline-offset: 4px;
+  }
+
+  .footer-credit {
+    margin-top: 35px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #D5D8C7;
+  }
+
+  @media (max-width: 768px) {
+    .project-footer {
+      padding: 40px 0 32px;
+    }
+
+    .footer-description br,
+    .project-detail p br {
+      display: none;
+    }
+
+    .project-details {
+      margin: 25px 0;
+      padding: 22px 0;
+    }
+
+    .project-detail {
+      padding: 0 10px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .project-detail p {
+      font-size: 13px;
+      text-wrap: balance;
+    }
+
+    .footer-credit {
+      margin-top: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-button {
+      transition: none;
+    }
+  }
+</style>

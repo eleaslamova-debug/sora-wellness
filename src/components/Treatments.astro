@@ -1,0 +1,738 @@
+---
+import { Image } from 'astro:assets';
+import therapeutic from '../assets/images/therapeutic.webp';
+import sculpting from '../assets/images/sculpting.webp';
+import rituals from '../assets/images/rituals.webp';
+
+const categories = ['Therapeutic', 'Sculpting', 'Rituals'];
+
+const treatments = [
+  {
+    category: 'Therapeutic',
+    name: 'Deep Tissue Massage',
+    description: 'Focused pressure to release deep muscular tension.',
+    price60: 110,
+    price90: 155
+  },
+  {
+    category: 'Therapeutic',
+    name: 'Swedish Massage',
+    description: 'Gentle, flowing movements for full-body relaxation.',
+    price60: 95,
+    price90: 135
+  },
+  {
+    category: 'Therapeutic',
+    name: 'Neck & Shoulder Release',
+    description: 'Targeted care for areas of accumulated tension.',
+    price60: 100,
+    price90: 145
+  },
+  {
+    category: 'Sculpting',
+    name: 'Lymphatic Drainage',
+    description: 'Gentle rhythmic movements to support lymphatic flow.',
+    price60: 125,
+    price90: 175
+  },
+  {
+    category: 'Sculpting',
+    name: 'Body Sculpting Massage',
+    description: 'Focused bodywork with rhythmic massage techniques.',
+    price60: 130,
+    price90: 180
+  },
+  {
+    category: 'Rituals',
+    name: 'Aromatherapy Ritual',
+    description: 'A sensory experience with aromatic oils.',
+    price60: 115,
+    price90: 160
+  },
+  {
+    category: 'Rituals',
+    name: 'Hot Stone Massage',
+    description: 'Warm stones and soothing massage techniques.',
+    price60: 125,
+    price90: 175
+  }
+];
+---
+
+<section class="treatments" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="section-label">PERSONALIZED BODYWORK</p>
+
+      <h2>Our <em>treatments</em></h2>
+
+      <p class="section-description">
+        Thoughtfully designed to restore balance<br />
+        and bring you back to yourself
+      </p>
+    </div>
+
+    <div class="categories" aria-label="Treatment categories">
+      {categories.map((category, index) => (
+        <button
+          type="button"
+          class:list={['category-button', { active: index === 0 }]}
+          data-category={category}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <div class="treatments-grid">
+
+      <div class="treatment-visual">
+        <Image
+          src={therapeutic}
+          alt="Therapeutic massage inspired by marble sculpture"
+          format="webp"
+          quality={85}
+          class="treatment-image active"
+          data-image-category="Therapeutic"
+        />
+        <Image
+          src={sculpting}
+          alt="Sculpting massage transforming marble into skin"
+          format="webp"
+          quality={85}
+          class="treatment-image"
+          data-image-category="Sculpting"
+        />
+        <Image
+          src={rituals}
+          alt="Restorative massage ritual"
+          format="webp"
+          quality={85}
+          class="treatment-image"
+          data-image-category="Rituals"
+        />
+      </div>
+
+      <div class="treatment-menu">
+
+        <div class="duration-row">
+          <span class="duration-label">SESSION DURATION</span>
+
+          <div class="duration-switch">
+            <button
+              type="button"
+              class="duration-button active"
+              data-duration="60"
+              aria-pressed="true"
+            >
+              60 min
+            </button>
+
+            <button
+              type="button"
+              class="duration-button"
+              data-duration="90"
+              aria-pressed="false"
+            >
+              90 min
+            </button>
+          </div>
+        </div>
+
+        <div class="treatment-list">
+          {treatments.map((treatment) => (
+            <article
+              class="treatment-item"
+              data-treatment-category={treatment.category}
+              data-treatment-name={treatment.name}
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              hidden={treatment.category !== 'Therapeutic'}
+            >
+              <div class="treatment-info">
+                <h3>{treatment.name}</h3>
+                <p>{treatment.description}</p>
+              </div>
+
+              <span
+                class="treatment-price"
+                data-price60={treatment.price60}
+                data-price90={treatment.price90}
+              >
+                ${treatment.price60}
+              </span>
+            </article>
+          ))}
+        </div>
+
+        <a href="#booking" class="treatment-book">
+          Book a Treatment
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('#services');
+
+  if (section) {
+    const categories = section.querySelectorAll<HTMLButtonElement>(
+      '.category-button'
+    );
+
+    const durations = section.querySelectorAll<HTMLButtonElement>(
+      '.duration-button'
+    );
+
+    const items = section.querySelectorAll<HTMLElement>(
+      '.treatment-item'
+    );
+
+    const prices = section.querySelectorAll<HTMLElement>(
+      '.treatment-price'
+    );
+
+
+    let selectedTreatment = '';
+
+    function selectTreatment(item: HTMLElement) {
+      selectedTreatment = item.dataset.treatmentName || '';
+
+      items.forEach((other) => {
+        const active = other === item;
+        other.classList.toggle('selected', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        selectTreatment(item);
+      });
+
+      item.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectTreatment(item);
+        }
+      });
+    });
+
+    section.querySelector('.treatment-book')
+      ?.addEventListener('click', () => {
+
+        const service = document.querySelector<HTMLSelectElement>(
+          '#booking-service'
+        );
+
+        const duration = section.querySelector<HTMLElement>(
+          '.duration-button.active'
+        )?.dataset.duration || '60';
+
+        const visibleItem = Array.from(items).find(
+          item => !item.hidden &&
+          item.dataset.treatmentName === selectedTreatment
+        ) || Array.from(items).find(item => !item.hidden);
+
+        const treatmentName = visibleItem?.dataset.treatmentName;
+
+        if (service && treatmentName) {
+          service.value = treatmentName;
+          service.dispatchEvent(
+            new Event('change', { bubbles: true })
+          );
+        }
+
+        const durationInput = document.querySelector<HTMLInputElement>(
+          '#booking-form input[name="duration"][value="' + duration + '"]'
+        );
+
+        if (durationInput) {
+          durationInput.checked = true;
+          durationInput.dispatchEvent(
+            new Event('change', { bubbles: true })
+          );
+        }
+      });
+
+    const firstItem = Array.from(items).find(item => !item.hidden);
+    if (firstItem) selectTreatment(firstItem);
+
+    categories.forEach((button) => {
+      button.addEventListener('click', () => {
+        categories.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        section.querySelectorAll<HTMLElement>(
+          '.treatment-image'
+        ).forEach((image) => {
+          image.classList.toggle(
+            'active',
+            image.dataset.imageCategory === button.dataset.category
+          );
+        });
+
+        items.forEach((item) => {
+          item.hidden =
+            item.dataset.treatmentCategory !== button.dataset.category;
+
+          if (!item.hidden) {
+            item.animate(
+              [
+                { opacity: 0, transform: 'translateY(8px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+              ],
+              { duration: 350, easing: 'ease-out' }
+            );
+          }
+        });
+      });
+    });
+
+
+    categories.forEach((button) => {
+      button.addEventListener('click', () => {
+        const firstVisible = Array.from(items).find(
+          item => !item.hidden
+        );
+
+        if (firstVisible) selectTreatment(firstVisible);
+      });
+    });
+
+    durations.forEach((button) => {
+      button.addEventListener('click', () => {
+        durations.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        prices.forEach((price) => {
+          const value = button.dataset.duration === '60'
+            ? price.dataset.price60
+            : price.dataset.price90;
+
+          price.textContent = '$' + value;
+
+          price.animate(
+            [{ opacity: 0.3 }, { opacity: 1 }],
+            { duration: 300 }
+          );
+        });
+      });
+    });
+  }
+</script>
+
+<style>
+  .treatments {
+    padding: 40px 0 45px;
+    background: #F2EFE6;
+    color: #343F32;
+    scroll-margin-top: 30px;
+  }
+
+  .section-heading {
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: #656950;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  h2 em {
+    font-weight: 400;
+  }
+
+  .section-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #656950;
+    margin: 12px auto 0;
+    max-width: 600px;
+    text-wrap: balance;
+  }
+
+  .categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 25px;
+  }
+
+  .category-button {
+    padding: 13px 30px;
+    border: 1px solid #A4AA91;
+    border-radius: 100px;
+    background: transparent;
+    color: #454936;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .category-button.active,
+  .category-button:hover {
+    background: #454936;
+    border-color: #454936;
+    color: #F2EFE6;
+  }
+
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 7%;
+    max-width: 1050px;
+    margin-inline: auto;
+  }
+
+  .treatment-visual {
+    min-height: 510px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+      145deg,
+      #A4AA91,
+      #656950,
+      #454936
+    );
+    color: #F2EFE6;
+    overflow: hidden;
+  }
+
+  .visual-brand {
+    font-family: var(--font-heading);
+    font-size: 76px;
+    letter-spacing: 0.2em;
+    margin-right: -0.2em;
+  }
+
+  .visual-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+  }
+
+  .duration-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .duration-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+
+  .duration-switch {
+    display: flex;
+    padding: 4px;
+    border: 1px solid #A4AA91;
+    border-radius: 100px;
+  }
+
+  .duration-button {
+    padding: 9px 17px;
+    border: none;
+    border-radius: 100px;
+    background: transparent;
+    color: #454936;
+    font-size: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .duration-button.active {
+    background: #656950;
+    color: #F2EFE6;
+  }
+
+  .treatment-list {
+    min-height: 0;
+    border-top: 1px solid #C7C9B8;
+  }
+
+  .treatment-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #C7C9B8;
+  }
+
+  .treatment-item[hidden] {
+    display: none;
+  }
+
+  .treatment-info h3 {
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .treatment-info p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #656950;
+    max-width: 340px;
+  }
+
+  .treatment-price {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .treatment-book {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 28px;
+    margin-top: 25px;
+    border-radius: 100px;
+    background: #454936;
+    color: #F2EFE6;
+    font-size: 14px;
+    transition: background 0.3s ease;
+  }
+
+  .treatment-book:hover {
+    background: #656950;
+  }
+
+  .treatment-book span {
+    font-size: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .treatments-grid {
+      gap: 4%;
+    }
+
+    .treatment-visual {
+      min-height: 450px;
+    }
+
+    .treatment-info h3 {
+      font-size: 25px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .treatments {
+      padding: 40px 0;
+    }
+
+    .section-description {
+      font-size: 14px;
+    }
+
+    .categories {
+      gap: 8px;
+      margin: 30px 0;
+    }
+
+    .category-button {
+      padding: 11px 16px;
+      font-size: 12px;
+    }
+
+    .treatments-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .treatment-visual {
+      min-height: 320px;
+    }
+
+    .treatment-list {
+      min-height: auto;
+    }
+
+    .treatment-info h3 {
+      font-size: 25px;
+    }
+
+    .treatment-price {
+      font-size: 28px;
+    }
+
+    .treatment-item {
+      padding: 22px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button, a {
+      transition: none;
+    }
+  }
+
+  .treatment-visual {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    min-height: 0;
+    background: #656950;
+    overflow: hidden;
+  }
+
+  .treatment-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.65s ease-in-out;
+  }
+
+  .treatment-image.active {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .treatment-visual {
+      aspect-ratio: 4 / 5;
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .treatment-image {
+      transition: none;
+    }
+  }
+
+  .treatments-grid {
+    align-items: stretch;
+  }
+
+  .treatment-menu {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .treatment-list {
+    flex: 1;
+  }
+
+  .treatment-book {
+    margin-top: 25px;
+  }
+
+  .treatment-info p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #505640;
+  }
+
+  .duration-label {
+    font-size: 12px;
+    color: #454936;
+  }
+
+  @media (max-width: 768px) {
+    .treatment-list {
+      flex: initial;
+    }
+
+    .treatment-info p {
+      font-size: 15px;
+    }
+
+    .duration-label {
+      font-size: 11px;
+    }
+  }
+
+  .treatment-item {
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    isolation: isolate;
+  }
+
+  .treatment-item::before {
+    content: '';
+    position: absolute;
+    inset: 3px -12px;
+    border-radius: 10px;
+    background: transparent;
+    z-index: -1;
+    transition: background 0.25s ease;
+  }
+
+  .treatment-item.selected::before {
+    background: rgba(164, 170, 145, 0.22);
+  }
+
+  @media (hover: hover) {
+    .treatment-item:hover::before {
+      background: rgba(164, 170, 145, 0.15);
+    }
+
+    .treatment-item.selected:hover::before {
+      background: rgba(164, 170, 145, 0.22);
+    }
+  }
+
+  .treatment-item:focus-visible {
+    outline: 2px solid #656950;
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .treatment-item::before {
+      inset: 3px -6px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .treatment-menu {
+      grid-row: 1;
+    }
+
+    .treatment-visual {
+      grid-row: 2;
+    }
+
+    .treatments-grid {
+      gap: 25px;
+    }
+  }
+</style>

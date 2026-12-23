@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import therapist from '../assets/images/about-therapist.webp';
+---
+
+<section class="about" id="about">
+  <div class="container about-inner">
+
+    <div class="about-visual">
+      <Image
+        src={therapist}
+        alt="SORA Wellness massage therapist beside a classical sculpture"
+        format="webp"
+        quality={90}
+        class="about-image"
+      />
+    </div>
+
+    <div class="about-content">
+
+      <p class="about-label">OUR PHILOSOPHY</p>
+
+      <h2>More than<br /><em>a massage</em></h2>
+
+      <div class="about-description">
+        <p>
+          At SORA, we believe that caring for your body
+          is an essential part of caring for yourself.
+        </p>
+
+        <p>
+          Every treatment is thoughtfully tailored to your needs,
+          creating space for relaxation, recovery and reconnection.
+        </p>
+      </div>
+
+      <p class="about-quote">
+        Care with intention. Touch with purpose.
+      </p>
+
+      <a href="#booking" class="about-button">
+        Book Your Session
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 55px 0;
+    background: radial-gradient(
+      ellipse at 20% 40%,
+      #73765C 0%,
+      #656950 45%,
+      #454936 100%
+    );
+    color: #F2EFE6;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 8%;
+    max-width: 1150px;
+    margin-inline: auto;
+  }
+
+  .about-visual {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 3 / 4;
+    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+    border: 1px solid rgba(242, 239, 230, 0.45);
+    overflow: hidden;
+    margin-inline: auto;
+  }
+
+  .about-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .about-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 5.5vw, 82px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+
+  h2 em {
+    font-weight: 400;
+  }
+
+  .about-description {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+    max-width: 580px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #F2EFE6;
+    text-wrap: balance;
+  }
+
+  .about-quote {
+    border-top: 1px solid rgba(242, 239, 230, 0.4);
+    margin-top: 25px;
+    padding-top: 20px;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 16px 28px;
+    margin-top: 28px;
+    border-radius: 100px;
+    background: #F2EFE6;
+    color: #454936;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+  }
+
+  .about-button span {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .about-button:hover {
+    background: #FFFFFF;
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 900px) {
+    .about-inner {
+      gap: 5%;
+    }
+
+    .about-description {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about {
+      padding: 40px 0 45px;
+    }
+
+    .about-inner {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .about-visual {
+      max-width: 340px;
+    }
+
+    .about-content {
+      text-align: center;
+    }
+
+    .about-label {
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: clamp(48px, 10vw, 64px);
+    }
+
+    .about-description {
+      margin: 20px auto 0;
+      gap: 12px;
+    }
+
+    .about-quote {
+      margin-top: 20px;
+      padding-top: 18px;
+    }
+
+    .about-button {
+      margin-top: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-button {
+      transition: none;
+    }
+
+    .about-button:hover {
+      transform: none;
+    }
+  }
+</style>
